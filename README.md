@@ -1,54 +1,68 @@
-# FinTrack
+# 🎯 Portfólio Java: FinTrack Full Stack
 
-Sistema full stack de demonstracao para controle financeiro pessoal, criado para evidenciar conhecimentos em Java 21, Spring Boot, API REST e frontend moderno.
+Este projeto é um laboratório prático full stack para controle financeiro pessoal, construído para demonstrar domínio de **Java 21**, **Spring Boot**, **API REST** e integração com uma interface moderna em **React**.
 
-## Sobre o Projeto
+O objetivo é apresentar uma aplicação funcional, simples de executar e evolutiva, simulando um produto real com login demonstrativo, dashboard financeiro e cadastro de transações.
 
-O FinTrack permite acessar um painel financeiro de teste, visualizar um resumo de receitas e despesas, listar movimentacoes e cadastrar novas transacoes. Nesta primeira etapa, os dados ficam em memoria para manter o foco na estrutura da aplicacao, no contrato da API e na integracao com a interface.
+## 🛠️ Stack Tecnológica & Padrões
 
-Na pagina de login, o sistema exibe um usuario de exemplo e deixa claro que a aplicacao tem finalidade demonstrativa.
+* **Java 21**: base do backend com recursos modernos da linguagem.
+* **Spring Boot 3**: criação da API REST e configuração da aplicação.
+* **Bean Validation**: validação dos contratos de entrada da API.
+* **React**: construção da interface web.
+* **Vite**: ambiente leve para desenvolvimento frontend.
+* **Maven e npm**: gerenciamento de dependências e execução local.
 
-## Tecnologias Utilizadas
+### Padrões de Qualidade
 
-- **Backend:** Java 21, Spring Boot 3, Spring Web e Bean Validation
-- **Frontend:** React, Vite, JavaScript e CSS
-- **Integracao:** API REST com JSON
-- **Ferramentas:** Maven, npm e Git
+* **Organização por domínio**: backend separado por pacotes como `auth` e `transaction`.
+* **API REST clara**: endpoints objetivos para login, transações e resumo financeiro.
+* **Frontend integrado**: interface consome a API real localmente.
+* **Evolução incremental**: armazenamento em memória nesta etapa, preparado para persistência futura.
 
-## Funcionalidades
+---
 
-- Login demonstrativo com usuario de teste
-- Dashboard com saldo, total de receitas e total de despesas
-- Listagem de transacoes financeiras
-- Cadastro de receitas e despesas
-- Formatacao automatica de valores em Real brasileiro
-- Layout responsivo para desktop e mobile
+## 🏗️ Estrutura do Projeto
 
-## Usuario de Teste
+```text
+fintrack/
+ ├── backend/
+ │   ├── src/main/java/br/com/portfolio/fintrack/
+ │   │   ├── auth/             # Login demonstrativo
+ │   │   └── transaction/      # Regras e endpoints financeiros
+ │   └── pom.xml
+ └── frontend/
+     ├── src/
+     │   ├── main.jsx          # Aplicação React
+     │   └── styles.css        # Estilos globais
+     └── package.json
+```
+
+---
+
+## 🔐 Usuário de Demonstração
+
+A tela de login informa que o sistema é demonstrativo e exibe as credenciais de teste:
 
 ```text
 Email: demo@fintrack.com
 Senha: demo123
 ```
 
-## Estrutura do Projeto
+---
 
-```text
-fintrack/
- ├── backend/        # API Java 21 com Spring Boot
- └── frontend/       # Interface React com Vite
-```
-
-## Como Rodar Localmente
+## 🚀 Como Executar Localmente
 
 ### 1. Backend
+
+Entre na pasta do backend e suba a API:
 
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-A API ficara disponivel em:
+A API ficará disponível em:
 
 ```text
 http://localhost:8080
@@ -56,19 +70,34 @@ http://localhost:8080
 
 ### 2. Frontend
 
+Em outro terminal, entre na pasta do frontend:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-A interface ficara disponivel em:
+A interface ficará disponível em:
 
 ```text
 http://localhost:5173
 ```
 
-## Endpoints Principais
+---
+
+## 📌 Funcionalidades Implementadas
+
+* Login demonstrativo com usuário de exemplo.
+* Dashboard com saldo, receitas e despesas.
+* Listagem de movimentações financeiras.
+* Cadastro de receita ou despesa.
+* Formatação automática de valor em Real brasileiro.
+* Layout responsivo para desktop e mobile.
+
+---
+
+## 🔗 Endpoints Principais
 
 ```text
 POST /api/auth/login
@@ -77,16 +106,23 @@ POST /api/transactions
 GET  /api/transactions/summary
 ```
 
-## Proximas Evolucoes
+---
 
-- Persistencia com PostgreSQL
-- Autenticacao real com Spring Security e JWT
-- Cadastro de usuarios
-- Categorias por usuario
-- Testes unitarios e de integracao
-- Documentacao OpenAPI/Swagger
-- Docker Compose para backend, frontend e banco
+## 🧭 Próximas Evoluções
 
-## Autor
+* Persistência com PostgreSQL.
+* Autenticação real com Spring Security e JWT.
+* Cadastro de usuários.
+* Categorias financeiras por usuário.
+* Testes unitários e de integração.
+* Documentação OpenAPI/Swagger.
+* Docker Compose para backend, frontend e banco.
 
-Projeto desenvolvido por **Eneri Junior** para demonstracao de conhecimento full stack com foco em Java.
+---
+
+## 🔗 Sobre o Monorepo
+
+> [!NOTE]
+> Este projeto compõe a pasta `demonstracoes` do portfólio principal e também pode ser mantido como repositório independente para destacar a stack Java full stack.
+
+🌐 Encontre-me no GitHub: [@jrcosta](https://github.com/jrcosta)
