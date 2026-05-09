@@ -8,17 +8,21 @@ O objetivo é apresentar uma aplicação funcional, simples de executar e evolut
 
 * **Java 21**: base do backend com recursos modernos da linguagem.
 * **Spring Boot 3**: criação da API REST e configuração da aplicação.
+* **Spring Data JPA**: persistência das transações financeiras.
+* **PostgreSQL**: banco relacional da aplicação.
+* **Flyway**: versionamento do schema do banco.
 * **Bean Validation**: validação dos contratos de entrada da API.
 * **React**: construção da interface web.
 * **Vite**: ambiente leve para desenvolvimento frontend.
-* **Maven e npm**: gerenciamento de dependências e execução local.
+* **Docker Compose, Maven e npm**: infraestrutura local e execução do projeto.
 
 ### Padrões de Qualidade
 
 * **Organização por domínio**: backend separado por pacotes como `auth` e `transaction`.
 * **API REST clara**: endpoints objetivos para login, transações e resumo financeiro.
+* **Persistência versionada**: schema criado por migration Flyway e validado pelo Hibernate.
 * **Frontend integrado**: interface consome a API real localmente.
-* **Evolução incremental**: armazenamento em memória nesta etapa, preparado para persistência futura.
+* **Evolução incremental**: login ainda demonstrativo, com base pronta para autenticação real.
 
 ---
 
@@ -26,10 +30,13 @@ O objetivo é apresentar uma aplicação funcional, simples de executar e evolut
 
 ```text
 fintrack/
+ ├── docker-compose.yml        # PostgreSQL local
  ├── backend/
  │   ├── src/main/java/br/com/portfolio/fintrack/
  │   │   ├── auth/             # Login demonstrativo
  │   │   └── transaction/      # Regras e endpoints financeiros
+ │   ├── src/main/resources/db/migration/
+ │   │   └── V1__create_transactions.sql
  │   └── pom.xml
  └── frontend/
      ├── src/
@@ -53,7 +60,23 @@ Senha: demo123
 
 ## 🚀 Como Executar Localmente
 
-### 1. Backend
+### 1. Banco de Dados
+
+Na raiz do projeto, suba o PostgreSQL:
+
+```bash
+docker compose up -d
+```
+
+O banco ficará disponível em:
+
+```text
+jdbc:postgresql://localhost:5432/fintrack
+Usuário: fintrack
+Senha: fintrack
+```
+
+### 2. Backend
 
 Entre na pasta do backend e suba a API:
 
@@ -62,13 +85,13 @@ cd backend
 mvn spring-boot:run
 ```
 
-A API ficará disponível em:
+A API aplicará as migrations Flyway automaticamente e ficará disponível em:
 
 ```text
 http://localhost:8080
 ```
 
-### 2. Frontend
+### 3. Frontend
 
 Em outro terminal, entre na pasta do frontend:
 
@@ -92,6 +115,8 @@ http://localhost:5173
 * Dashboard com saldo, receitas e despesas.
 * Listagem de movimentações financeiras.
 * Cadastro de receita ou despesa.
+* Persistência das transações em PostgreSQL.
+* Versionamento do schema com Flyway.
 * Formatação automática de valor em Real brasileiro.
 * Layout responsivo para desktop e mobile.
 
@@ -110,7 +135,6 @@ GET  /api/transactions/summary
 
 ## 🧭 Próximas Evoluções
 
-* Persistência com PostgreSQL.
 * Autenticação real com Spring Security e JWT.
 * Cadastro de usuários.
 * Categorias financeiras por usuário.

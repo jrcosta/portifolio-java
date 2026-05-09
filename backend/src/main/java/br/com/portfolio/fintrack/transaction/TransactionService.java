@@ -3,28 +3,27 @@ package br.com.portfolio.fintrack.transaction;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
 public class TransactionService {
 
-    private final List<Transaction> transactions = new ArrayList<>(List.of(
-            new Transaction(UUID.randomUUID(), "Salario", new BigDecimal("5000.00"), TransactionType.INCOME, "Trabalho", LocalDate.now().withDayOfMonth(5)),
-            new Transaction(UUID.randomUUID(), "Aluguel", new BigDecimal("1500.00"), TransactionType.EXPENSE, "Moradia", LocalDate.now().withDayOfMonth(8)),
-            new Transaction(UUID.randomUUID(), "Mercado", new BigDecimal("420.75"), TransactionType.EXPENSE, "Alimentacao", LocalDate.now())
-    ));
+    private final TransactionRepository repository;
+
+    public TransactionService(TransactionRepository repository) {
+        this.repository = repository;
+    }
 
     public List<Transaction> findAll() {
-        return transactions.stream()
-                .sorted((first, second) -> second.date().compareTo(first.date()))
+        return repository.findAllByOrderByDateDesc().stream()
+                .map(TransactionEntity::toResponse)
                 .toList();
     }
 
     public Transaction create(CreateTransactionRequest request) {
-        Transaction transaction = new Transaction(
+        TransactionEntity transaction = new TransactionEntity(
                 UUID.randomUUID(),
                 request.description(),
                 request.amount(),
@@ -33,8 +32,7 @@ public class TransactionService {
                 request.date()
         );
 
-        transactions.add(transaction);
-        return transaction;
+        return repository.save(transaction).toResponse();
     }
 
     public SummaryResponse summarize() {
@@ -44,9 +42,6 @@ public class TransactionService {
     }
 
     private BigDecimal totalBy(TransactionType type) {
-        return transactions.stream()
-                .filter(transaction -> transaction.type() == type)
-                .map(Transaction::amount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        return Objects.requireNonNullElse(repository.sumAmountByType(type), BigDecimal.ZERO);
     }
 }
